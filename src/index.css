@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+/* `dark:` follows the .dark class on <html> (set by the theme store). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic colour tokens. Components use these names only,
+   so light and dark themes are defined in one place below. */
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-principal: var(--principal);
+  --color-interest: var(--interest);
+  --color-danger: var(--danger);
+}
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-muted: #f3f4f6;
+  --border: #e5e7eb;
+  --fg: #111827;
+  --muted: #6b7280;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-fg: #ffffff;
+  --principal: #1d4ed8;
+  --interest: #93c5fd;
+  --danger: #dc2626;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0b0f14;
+  --surface: #12171e;
+  --surface-muted: #1a2029;
+  --border: #252c37;
+  --fg: #e5e7eb;
+  --muted: #9ca3af;
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --primary-fg: #ffffff;
+  --principal: #3b82f6;
+  --interest: #1e3a8a;
+  --danger: #f87171;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply min-h-screen bg-bg font-sans text-fg;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-border bg-surface shadow-[0_1px_2px_rgb(0_0_0/0.04),0_4px_16px_rgb(0_0_0/0.04)];
+  }
+
+  /* Input box with prefix/suffix inside the border */
+  .field {
+    @apply flex items-center rounded-md border border-border bg-surface transition-[border-color,box-shadow]
+      focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20;
+  }
+  .field[data-invalid='true'] {
+    @apply border-danger focus-within:border-danger focus-within:ring-danger/20;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-border bg-surface px-3 py-2 text-fg outline-none
+      placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+  .input[aria-invalid='true'] {
+    @apply border-danger focus:border-danger focus:ring-danger/20;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium
+      transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-primary text-primary-fg hover:bg-primary-hover;
+  }
+  .btn-ghost {
+    @apply text-muted hover:bg-surface-muted hover:text-fg;
+  }
+}
